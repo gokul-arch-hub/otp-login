@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Login</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #eef1f5;
+        font-family: Arial;
+    }
+
+    .box {
+        width: 330px;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #4a75fa;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #2e51c9;
+    }
+
+    .msg {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>OTP Login</h2>
+
+    <input type="text" id="phone" placeholder="Enter Mobile Number">
+
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <input type="text" id="otpInput" placeholder="Enter OTP" disabled>
+
+    <button onclick="verifyOTP()">Verify OTP</button>
+
+    <p class="msg" id="message"></p>
+</div>
+
+<script>
+    let generatedOTP = null;
+
+    function sendOTP() {
+        const phone = document.getElementById("phone").value;
+        const msg = document.getElementById("message");
+
+        if (phone.length !== 10 || isNaN(phone)) {
+            msg.style.color = "red";
+            msg.textContent = "Enter a valid 10-digit mobile number.";
+            return;
+        }
+
+        generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+        msg.style.color = "green";
+        msg.textContent = "OTP Sent: " + generatedOTP + " (demo mode)";
+
+        document.getElementById("otpInput").disabled = false;
+    }
+
+    function verifyOTP() {
+        const enteredOTP = document.getElementById("otpInput").value;
+        const msg = document.getElementById("message");
+
+        if (enteredOTP == generatedOTP) {
+            msg.style.color = "green";
+            msg.textContent = "OTP Verified! Login Successful ✔";
+        } 
+        else {
+            msg.style.color = "red";
+            msg.textContent = "Invalid OTP. Try again.";
+        }
+    }
+</script>
+
+</body>
+</html>
